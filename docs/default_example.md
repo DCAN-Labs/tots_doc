@@ -2,7 +2,7 @@
 
 ## Basic Example
 
-The goal of this document is to aid in using Simnibs Cifti Tools with the default settings.
+The goal of this document is to aid in using TOTS with the default settings.
 
 ### File Setup
 
@@ -43,7 +43,7 @@ Settings file script
 
 - [default_settings_file.sh](./basic_example/default_settings_file.sh)
 
-Have these files saved in the directory you plan to run Simnibs Cifti Tools from. Once there, make a directory called resources then move all of the imaging files and dlabel files into that directory.
+Have these files saved in the directory you plan to run TOTS from. Once there, make a directory called resources then move all of the imaging files and dlabel files into that directory.
 
 ```bash
 mkdir resources
@@ -85,7 +85,7 @@ ${path_to_sct_repo}/preprocessing/settings_file_reader.sh \
 
 *For other usages update the flags in your saved script appropriately based on [argument and flags](./args_flags#arguments-and-flags.md).*
 
-### Starting Simnibs Cifti Tools
+### Starting TOTS
 
 To begin the process of finding optimal targets execute the below command.
 
