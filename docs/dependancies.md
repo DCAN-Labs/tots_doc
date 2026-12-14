@@ -1,6 +1,6 @@
 # Required Data Files 
-In order to run Simnibs Cifti Tools, the following imaging files are required. These files are the result of pre-processing data using a BIDS compatible pipleine (ABCD-HCP or fmriprep pipelines). 
-In addition to these imaging files Simnibs Cifti Tools requires a functional maping dlabel.nii file as well as the subject's anatomical aparc.aseg.dlabel.nii files. These are used to determine brain regions for simulation as well as determining the optimal location to stimulate. **If you are only interested in seeing native imaging results only include the T1, T2, inflated,  Native 32k surfaces, and the Dlabel files(3).**
+In order to run TOTS, the following imaging files are required. These files are the result of pre-processing data using a BIDS compatible pipleine (ABCD-HCP or fmriprep pipelines). 
+In addition to these imaging files, TOTS requires a functional maping dlabel.nii file as well as the subject's anatomical aparc.aseg.dlabel.nii files. These are used to determine brain regions for simulation as well as determining the optimal location to stimulate. **If you are only interested in seeing native imaging results only include the T1, T2, inflated,  Native 32k surfaces, and the Dlabel files(3).**
 
 File names
 
