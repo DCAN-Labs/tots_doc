@@ -28,7 +28,7 @@ Ensure you have access to and know the following information: - faird, and miran
 6.  The settings file will generate a png showing how the surfaces provided look when overlaid with the functional dlabel file provided. This can be viewed at the working location you specified.
 7.  The settings file will then make personalized wrappers for use and submit as slurm batch jobs tied together as dependencies in the order of preparing coords, simulating candidate locations, then determining the optimal targeting solution.
 
--   A prepare_SCT_coords wrapper. Generates the csv file used by Simnibs Cifti Tools to know which coordinates to simulate based on the user defined brain_target.
+-   A prepare_SCT_coords wrapper. Generates the csv file used by TOTS to know which coordinates to simulate based on the user defined brain_target.
 -   A sct_simulations wrapper. This script submits each candidate coordinate to receive simulated stimulation via a simnibs container. This script cycles through submitting all of the candidate coordinates until all of them have been simulated successfully, sometimes a coordinate simulation will fail and need to be resubmitted, this wrapper automatically checks for and accounts for that scenario.
 -   An Optimal Targeting Solution (OTaS) wrapper. The OTaS wrapper generates a matrix which quantifies the amount of energy produced by each simulation as well as identifies the optimal location to target based on the users find_the_best_by specification.
 
