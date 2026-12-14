@@ -1,6 +1,6 @@
 # Modularized Tools
 
-There are several features in the Simnibs Cifti Tools GitHub repository that are modularized and can be run independently of the whole pipeline if desired.
+There are several features in the TOTS GitHub repository that are modularized and can be run independently of the whole pipeline if desired.
 
 ## Resample fMRIPrep native surfaces to 32k resolution
 
