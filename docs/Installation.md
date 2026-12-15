@@ -1,26 +1,45 @@
 # Installation
 
-1. Obtain a container or singularity image for Simnibs 3
-2. Clone Simnibs Cifti Tools from [Github repository](https://github.com/DCAN-Labs/simnibs_cifti_tools)
+The following will describe the installation steps needed prior to running TOTS. 
+
+The first step is to ensure your have the system requirements needed to run TOTS. 
 
 ## System Requirements
 
-- Python 3.6
-  - nibabel
-  - numpy
-  - subprocess
+
+1. Ensure you have working versions of: 
+
 - Matlab
 - Workbench Command
 - SLURM
 - Bash
 - Singularity
 
-### Recommended conda environment
 
-Link for the virtual conda environment that we use for Python dependencies below:
+2a. To run TOTS, you will need to either load a conda environemnt or load in Python 3.6 and the following dependencies: 
+
+  - nibabel
+  - numpy
+  - subprocess
+  
+To load in the python dependencies from the command line, enter the following from your working directory: 
+
 ```bash
-filler way to download and set-up the environment
+Python3 -m pip install numpy nilabel matplotlib
 ```
+
+
+2b. Alternatively, if you have access to MSI and faird share, you may load in the recommended conda environment instead of loading the Python dependencies from above
+
+To load the recommended conda environment, run:
+```bash
+source /projects/standard/faird/shared/code/external/envs/miniconda3/load_miniconda3.sh
+```
+
+
+3.  Obtain a container or singularity image for Simnibs 3
+
+This will allow you to blah blah. The container and singularity image can be found in blah blah. 
 
 ## Simnibs Container
 
@@ -42,13 +61,16 @@ If the above doesn't work it will need to be converted into a proper docker file
 
 Alternatively this `.sif` file can be added to an S3 bucket or hosted 
 
-## Simnibs Cifti Tools Github Repository
 
-Clone the Simnibs Cifti Tools GitHub Repo to your local system.
+
+4. Clone TOTS from [Github repository](https://github.com/DCAN-Labs/simnibs_cifti_tools) into your working directory. 
+
+To clone the TOTS repository, run the following from your working directory: 
 
 ```bash
 git clone https://github.com/DCAN-Labs/simnibs_cifti_tools.git
 ```
+
 
 ## Disclaimer
 
@@ -58,4 +80,3 @@ This software was built and developed on MSI and relies heavily on the resources
 
 1. There is a current working version that was cloned from the [Github repository](https://github.com/DCAN-Labs/simnibs_cifti_tools) located at: `/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/production_branch/simnibs_cifti_tools`
 2. This installation relies on a containerized Simnibs version 3 existing at `/projects/standard/faird/shared/code/internal/pipelines/container_simnibs/sing_test_simnibs_alone_debian.sif` plus the existing matlab installation version.
-
