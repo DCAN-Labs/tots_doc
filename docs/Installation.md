@@ -9,11 +9,11 @@ The first step is to ensure your have the system requirements needed to run TOTS
 
 1. Ensure you have working versions of: 
 
-- Matlab
-- Workbench Command
-- SLURM
-- Bash
-- Singularity
+  - Matlab
+  - Workbench Command
+  - SLURM
+  - Bash
+  - Singularity
 
 
 2a. To run TOTS, you will need to either load a conda environemnt or load in Python 3.6 and the following dependencies: 
@@ -37,11 +37,9 @@ source /projects/standard/faird/shared/code/external/envs/miniconda3/load_minico
 ```
 
 
-3.  Obtain a container or singularity image for Simnibs 3
+3. Obtain a container or singularity image for Simnibs 3
 
 This will allow you to blah blah. The container and singularity image can be found in blah blah. 
-
-## Simnibs Container
 
 TODO: Upload the `.sif` directly to share the .sif file.
 
