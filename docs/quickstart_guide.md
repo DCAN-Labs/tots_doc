@@ -61,7 +61,7 @@ The third and fourth lines allow you to specify a brain area for TOTS to target 
 | Brain target | --brain_target | all, dlpfc, or any combination of functional brain networks as a comma separated list without spaces (see table below) |
 | Threshold | --threshold | any percentage greater than 0 and less than 100. i.e. 99.5 |
 
-A list of functional networks acceptable as `--brain_target` inputs :
+Her is a list of functional networks acceptable as `--brain_target` inputs :
 
 ```text
 Auditory_net, Cingulo-Opercular_net, Default_Mode_net, 
@@ -71,7 +71,7 @@ Sensorimotor_Lateral_net, Sensorimotor_Medial_net, Temporal_Pole_net,
 Ventral_Attention_net, Visual_net, Somato-cognitive-action_net
 ```
 
-Notice in the template setting script from above: 
+Notice in the template setting script:
 
 ```bash
 path_to_sct_repo/preprocessing/settings_file_reader.sh \
@@ -83,21 +83,21 @@ path_to_sct_repo/preprocessing/settings_file_reader.sh \
 the brain target is set as the dorsolateral prefrontal cortex (dlpfc) and the e-field threshold at a threshold of 99.5. 
 
 
-## Required Input Files
+## Required Inputs
 
 Next, TOTS requires the full paths for the 13 mandatory input files. These include: 
 
-3 Dlabel files 
-T1 weighted
-T2 weighted
-Left Native 32k resolution midthickness surfaces 
-Right Native 32k resolution midthickness 
-Left Native 32k resolution white
-Right Native 32k resolution white
-Left Native 32k resolution pial 
-Right Native 32k resolution pial
-Left 32k inflated, 
-Right 32k inflated
+  - 3 Dlabel files 
+  - T1 weighted
+  - T2 weighted
+  - Left Native 32k resolution midthickness surfaces 
+  - Right Native 32k resolution midthickness 
+  - Left Native 32k resolution white
+  - Right Native 32k resolution white
+  - Left Native 32k resolution pial 
+  - Right Native 32k resolution pial
+  - Left 32k inflated, 
+  - Right 32k inflated
 
 ### Required Input File Paths
 
@@ -125,7 +125,7 @@ For further guidance regarding imaging inputs see [Imaging files](./dependancies
 
 ### Input and Output Locations
 
-For the scripts to find each other, you need to provice the full path to the cloned TOTS and where you would like the outputs to be stored.
+For the scripts to find each other, you need to provice the full path to the cloned TOTS repository (--P_SCT_REPO) and where you would like the outputs to be stored (--work location)
 
 | Category | Argument | Sample |
 | -------- | ------- | ------- |
