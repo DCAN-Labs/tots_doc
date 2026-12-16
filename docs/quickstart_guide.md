@@ -1,90 +1,15 @@
 # Quickstart Guide
 
-The goal of this section is to help users get started using this tool as quickly as possible focusing on the bare essentials.
+The goal of this section is to help users get started using this tool as quickly as possible by focusing on the bare essentials.
 
-## Required Input Files
+While it is possible to run TOTS using the command line, it is strongly recommended to use a settings file script. Compared to using the command line, using a settings file script enables reproducibility and streamlines troubleshooting. 
 
-The mandatory input files include a T1, T2, inflated, the Native 32k resolution pial, white, and midthickness surfaces for both left and right hemispheres, and three Dlabel files. For guidance regarding imaging inputs see [Imaging files](./dependancies.md).
+Please see the documentation section regarding [settings script setup](./args_flags.md#settings-script-setup) where all key settings get set through flags and arguments.
 
-## Required Arguments
 
-In order for this tool to run each of the required arguments need to be supplied. These are shown in the below tables.
-These arguments need to be supplied after each other and after pointing to the main script. For example
-```bash
-path_to_sct_repo/preprocessing/settings_file_reader.sh \
-  --P_T1w full_path/T1w.nii.gz \
-  --brain_target dlpfc ...
-```
+### Template Settings Script
 
-### Optimization Settings
-
-The mandatory optimization settings include the desired brain target, threshold, and where to store outputs. 
-
-| Category | Argument | Options |
-| -------- | ------- | ------- |
-| Brain target | --brain_target | all, dlpfc, or any combination of functional brain networks as a comma separated list without spaces |
-| Threshold | --threshold | any percentage greater than 0 and less than 100. i.e. 99.5 |
-
-List of incorporated functional networks acceptable as `--brain_target` as used in this pipeline:
-
-```text
-Auditory_net, Cingulo-Opercular_net, Default_Mode_net, 
-Dorsal_Attention_net, Frontoparietal_net, Medial_Temporal_Lobe_net, 
-Parietal_Medial_net, Parieto-Occipital_net, Salience, 
-Sensorimotor_Lateral_net, Sensorimotor_Medial_net, Temporal_Pole_net, 
-Ventral_Attention_net, Visual_net, Somato-cognitive-action_net
-```
-
-### Neuroimaging File Paths
-
-Full paths to the following files are needed and should be supplied after the provided argument.
-**To note: the aparc_aseg is not currently being used yet is still mandatory at this time. This file was used to define the left dlpfc using the subjects anatomical regions yet we found results were unstable. We now use an inclusion/exclusion table based on grayordinate index.**
-
-| File | Argument | Sample |
-| -------- | ------- | ------- |
-| T1 structural file | --P_T1w | full/path/path_T1.nii.gz |
-| T2 structural file | --P_T2w | full/path/path_T2.nii.gz |
-| Left_32k_midthickness.surf.gii | --P_L_mdthk_native | full/path/path_L_32k_midthickness.surf.gii |
-| Right_32k_midthickness.surf.gii | --P_R_mdthk_native | full/path/path_R_32k_midthickness.surf.gii |
-| Left_32k_white.surf.gii | --P_L_white_native | full/path/path_L_32k_white.surf.gii |
-| Right_32k_white.surf.gii | --P_R_white_native | full/path/path_R_32k_white.surf.gii |
-| Left_32k_pial.surf.gii | --P_L_pial_native | full/path/path_L_32k_pial.surf.gii |
-| Right_32k_pial.surf.gii | --P_R_pial_native | full/path/path_R_32k_pial.surf.gii |
-| Left_inflated_32k.surf.gii | --P_L_inflated | full/path/path_L_32k_inflated.surf.gii |
-| Right_inflated_32k.surf.gii | --P_R_inflated | full/path/path_R_32k_inflated.surf.gii |
-| func_dlabel.nii | --P_F_dlabel | full/path/path_LR_func_dlabel.nii |
-| aparc_aseg_dlabel.nii | --P_A_dlabel | full/path/aparc_aseg_dlabel.nii |
-| aparc_aseg_2009_dlabel.nii | --P_A_dlabel_2009 | full/path/aparc_aseg_2009_dlabel.nii |
-
-### Input and Output Locations
-
-For the scripts to find each other the full path to where the cloned Simnibs Cifti Tools Repo needs to be provided as well as where you would like the outputs to be stored.
-
-| Category | Argument | Sample |
-| -------- | ------- | ------- |
-| Work directory | --work_location | /full/path/desired/location |
-| Full_path_SCT_repo | --P_SCT_REPO | /full/path/simnibs_cifti_tools |
-
-### Subject Labels
-
-The provided subject labels are used to determine output locations as well as to ensure simulations are generated for unique subject id and visit id combinations.
-
-| Category | Argument | Sample |
-| -------- | ------- | ------- |
-| Subject ID | --SID | fake01 |
-| Visit ID | --VISIT | ses-1 |
-
-### Note regarding intermediary outputs
-
-The intermediary simulations are stored at the location specified during the `--OUTPUT_FOLDER` argument nested by subject ID and Visit like `output_folder/subjid/session`. By default this is set to start from the current working directory when the `settings_file_reader.sh` script gets executed. It is recommended to set this to a place that stays the same between simulations for the same subject and session to speed up the process.
-Example: `--OUTPUT_FOLDER /scratch.global/baron063/simulation_outputs --SID fake01 --VISIT ses-1`
-Example root simulation path: `/scratch.global/baron063/simulation_outputs/fake01/ses-1/`
-
-## Settings Script
-
-It is possible to run this pipeline through the command line however it is recommended to create a settings file script for reproducability as well as troubleshooting. Please see the documentation section regarding [settings script setup](./args_flags.md#settings-script-setup) where all key settings get set through flags and arguments.
-
-### Provided template settings script
+To run TOTS, we recommend using a settings script that utilizes the following structure: 
 
 ```bash
 path_to_sct_repo=/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools
@@ -111,16 +36,129 @@ ${path_to_sct_repo}/preprocessing/settings_file_reader.sh \
 --VISIT ses-fake01 \
 ```
 
-## Running the Pipeline
+We will break down the template script chunk by chunk in the following sections. 
+
+## Required Arguments
+
+For TOTS to run, the first four required arguments in the setting script above need to be supplied.
+
+In the first line, supply path_to_sct_repo with the same path from the example script: 
+
+```bash
+path_to_sct_repo=/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools
+```
+
+In the second line, cast path_to_sct_repo as a variable and point it to the settings_file_reader.sh script as shown in the example script: 
+
+```bash 
+${path_to_sct_repo}/preprocessing/settings_file_reader.sh \
+```
+
+The third and fourth lines allow you to specify a brain area for TOTS to target and a threshold for e-field retention. The table below details a list of accepted targets and how to specify the threshold: 
+
+| Category | Argument | Options |
+| -------- | ------- | ------- |
+| Brain target | --brain_target | all, dlpfc, or any combination of functional brain networks as a comma separated list without spaces (see table below) |
+| Threshold | --threshold | any percentage greater than 0 and less than 100. i.e. 99.5 |
+
+A list of functional networks acceptable as `--brain_target` inputs :
+
+```text
+Auditory_net, Cingulo-Opercular_net, Default_Mode_net, 
+Dorsal_Attention_net, Frontoparietal_net, Medial_Temporal_Lobe_net, 
+Parietal_Medial_net, Parieto-Occipital_net, Salience, 
+Sensorimotor_Lateral_net, Sensorimotor_Medial_net, Temporal_Pole_net, 
+Ventral_Attention_net, Visual_net, Somato-cognitive-action_net
+```
+
+Notice in the template setting script from above: 
+
+```bash
+path_to_sct_repo/preprocessing/settings_file_reader.sh \
+  --P_T1w full_path/T1w.nii.gz \
+  --brain_target dlpfc \
+  --threshold 99.5 \
+```
+
+the brain target is set as the dorsolateral prefrontal cortex (dlpfc) and the e-field threshold at a threshold of 99.5. 
+
+
+## Required Input Files
+
+Next, TOTS requires the full paths for the 13 mandatory input files. These include: 
+
+3 Dlabel files 
+T1 weighted
+T2 weighted
+Left Native 32k resolution midthickness surfaces 
+Right Native 32k resolution midthickness 
+Left Native 32k resolution white
+Right Native 32k resolution white
+Left Native 32k resolution pial 
+Right Native 32k resolution pial
+Left 32k inflated, 
+Right 32k inflated
+
+### Required Input File Paths
+
+To streamline the process, refer to the table below for the full path structure of each mandatory input file. These should be supplied after the provided argument: 
+
+| File | Argument | Sample |
+| -------- | ------- | ------- |
+| func_dlabel.nii | --P_F_dlabel | full/path/path_LR_func_dlabel.nii |
+| aparc_aseg_dlabel.nii | --P_A_dlabel | full/path/aparc_aseg_dlabel.nii |
+| aparc_aseg_2009_dlabel.nii | --P_A_dlabel_2009 | full/path/aparc_aseg_2009_dlabel.nii |
+| T1 structural file | --P_T1w | full/path/path_T1.nii.gz |
+| T2 structural file | --P_T2w | full/path/path_T2.nii.gz |
+| Left_32k_midthickness.surf.gii | --P_L_mdthk_native | full/path/path_L_32k_midthickness.surf.gii |
+| Right_32k_midthickness.surf.gii | --P_R_mdthk_native | full/path/path_R_32k_midthickness.surf.gii |
+| Left_32k_pial.surf.gii | --P_L_pial_native | full/path/path_L_32k_pial.surf.gii |
+| Right_32k_pial.surf.gii | --P_R_pial_native | full/path/path_R_32k_pial.surf.gii |
+| Left_32k_white.surf.gii | --P_L_white_native | full/path/path_L_32k_white.surf.gii |
+| Right_32k_white.surf.gii | --P_R_white_native | full/path/path_R_32k_white.surf.gii |
+| Left_inflated_32k.surf.gii | --P_L_inflated | full/path/path_L_32k_inflated.surf.gii |
+| Right_inflated_32k.surf.gii | --P_R_inflated | full/path/path_R_32k_inflated.surf.gii |
+
+**To note: the aparc_aseg is not currently being used yet is still mandatory at this time. This file was used to define the left dlpfc using the subjects anatomical regions yet we found results were unstable. We now use an inclusion/exclusion table based on grayordinate index.**
+
+For further guidance regarding imaging inputs see [Imaging files](./dependancies.md).
+
+### Input and Output Locations
+
+For the scripts to find each other, you need to provice the full path to the cloned TOTS and where you would like the outputs to be stored.
+
+| Category | Argument | Sample |
+| -------- | ------- | ------- |
+| Full_path_SCT_repo | --P_SCT_REPO | /full/path/simnibs_cifti_tools |
+| Work directory | --work_location | /full/path/desired/location |
+
+
+### Subject Labels
+
+The provided subject labels are used to determine output locations as well as to ensure simulations are generated for unique subject id and visit id combinations.
+
+| Category | Argument | Sample |
+| -------- | ------- | ------- |
+| Subject ID | --SID | fake01 |
+| Visit ID | --VISIT | ses-1 |
+
+
+## Running TOTS
 
 To run the pipeline simply execute your settings script.
-This can be done via `bash settings_file.sh` if you saved the script as `settings_file.sh`.
+If you saved the script as `settings_file.sh`, this can be done by typing `bash settings_file.sh` 
 
 ## Expected Outputs
 
-Once a run is completed, all the files will be saved in the folder you defined as output folder with the addition of your defined subjectID and visitID.
+Once a run is completed, all the files will be saved in the folder you defined as the work_location folder in the settings script. Within the work_location folder, nested subjectID and visitID folders will be created. 
 
-For instance if `--SID sub-fake01 --VISIT ses-fake01 --work_location /full_path/desired_work_location/sub-fake01` was provided the output folder for the optimal targets would be `/full_path/desired_work_location/sub-fake01/sub-fake01_OTaS`). This folder will contain the following subfolders:
+For instance if the setting script defined: 
+
+`--SID sub-fake01 --VISIT ses-fake01 --work_location /full_path/desired_work_location/sub-fake01` 
+
+then the output folder for the optimal targets would be `/full_path/desired_work_location/sub-fake01/sub-fake01_OTaS`). 
+
+From here, the outputs from TOTS will follow the following folder structure:
 
 ```markdown
 ├── /home/sub-fake01_OTaS  
@@ -160,4 +198,27 @@ For instance if `--SID sub-fake01 --VISIT ses-fake01 --work_location /full_path/
             └── sub-fake01_Ventral_Attention_Ventral_Attention_net_prctile_99_5_best.csv
 ```
 
-The final output of this pipeline is contained within the optimal target for the network of interest. In this directory there is an opt_coil_position_brainsight.txt file that can be directly uploaded into Brainsight for TMS stimulations.
+The final output of this pipeline is contained within the folder for the optimal target in the network of interest. 
+
+For example, if your network of interest was the Ventral Attention network, you would look inside /desired_work_location/sub-fake01/sub-fake01_OTaS/optimal_targets_Ventral_Attention/Optimal_target_1_gy_##`
+
+In this directory there is an opt_coil_position_brainsight.txt file that can be directly uploaded into Brainsight for TMS stimulations along with four other files: 
+
+```markdown
+└── Ventral_Attention        
+            ├── Optimal_target_1_gy_##
+                └── coord_native.csv
+                └── opt_coil_position_brainsight.txt
+                └── opt_matrix.txt
+                └── optimal_target_1_dscalar.png
+                └── sub-fake01_ses-fake01_Efield_cifti_native.dscalar.nii
+```
+
+### Note regarding intermediary outputs
+
+The intermediary simulations are stored at the location specified during the `--OUTPUT_FOLDER` argument nested by subject ID and Visit like `output_folder/subjid/session`. 
+By default this is set to start from the current working directory when the `settings_file_reader.sh` script gets executed. 
+It is recommended to set this to a place that stays the same between simulations for the same subject and session to speed up the process.
+Example: `--OUTPUT_FOLDER /scratch.global/baron063/simulation_outputs --SID fake01 --VISIT ses-1`
+Example root simulation path: `/scratch.global/baron063/simulation_outputs/fake01/ses-1/`
+
