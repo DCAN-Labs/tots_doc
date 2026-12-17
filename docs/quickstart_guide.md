@@ -36,13 +36,32 @@ ${path_to_sct_repo}/preprocessing/settings_file_reader.sh \
 --VISIT ses-fake01 \
 ```
 
-We will break down the template script chunk by chunk in the following sections. 
+For the purpose of this documentation a flag is anything that starts with a `--` and the argument is what the user provides after the flag. 
+
+For all flags it is assumed the argument is provided a space after the flag. 
+
+For instance, in `--SID sub-fake01` the flag `--SID` and argument `fake-001` would tell the pipeline that the subject identifier is `fake-001` 
+
+while `--VISIT ses-fake01` would tell the pipeline that the session identifier is `fake-001`.
+
+
+## Setting Script Set Up
+
+Step 1: Create a new bash script in your favorite text editor
+
+Step 2: Copy and paste the Template Settings Script content from above
+
+Step 3: Replace the arguments on the right side of each flag with the full paths for each file. 
+
+
+We will break down the content of the template script chunk by chunk in the following sections. 
+
 
 ## Required Arguments
 
 For TOTS to run, the first four required arguments in the setting script above need to be supplied.
 
-In the first line, supply path_to_sct_repo with the same path from the example script: 
+In the first line, change the argument for the `flag path_to_sct_repo` with the path to your cloned TOTS repository: 
 
 ```bash
 path_to_sct_repo=/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools
@@ -54,14 +73,14 @@ In the second line, cast path_to_sct_repo as a variable and point it to the sett
 ${path_to_sct_repo}/preprocessing/settings_file_reader.sh \
 ```
 
-The third and fourth lines allow you to specify a brain area for TOTS to target and a threshold for e-field retention. The table below details a list of accepted targets and how to specify the threshold: 
+The third and fourth flags allow you to specify a brain area for TOTS to target and a threshold for e-field retention. The table below details a list of accepted targets and how to specify the threshold: 
 
 | Category | Argument | Options |
 | -------- | ------- | ------- |
 | Brain target | --brain_target | all, dlpfc, or any combination of functional brain networks as a comma separated list without spaces (see table below) |
 | Threshold | --threshold | any percentage greater than 0 and less than 100. i.e. 99.5 |
 
-Her is a list of functional networks acceptable as `--brain_target` inputs :
+Here is a list of functional networks acceptable as `--brain_target` inputs :
 
 ```text
 Auditory_net, Cingulo-Opercular_net, Default_Mode_net, 

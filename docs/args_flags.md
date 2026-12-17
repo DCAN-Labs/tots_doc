@@ -1,14 +1,31 @@
-# Users Guide
+# Arguments and Flags
 
-This guide is organized into a full arguments table as well as sections that break this down based on required, targeting options, and hardware configuration. Next we have included documentation regarding available options for TMS coil selection for simulations. Finally we have included documentation about settings file setup with a sample settings file script.
+The quickstart guide covers many of the required arguments based on the template settings script. This includes the flags and arguments provided in the below session metadata, native surface files, and volumetric/label files sections detailed in this Arguments and Flags tab.  
+
+This guide is organized into a full argument tables as well as sections that break this down based on required, targeting options, and hardware configuration. 
+
+Next, we have included documentation regarding available options for TMS coil selection for simulations. 
+
+Finally, we have included documentation about settings file setup with a sample settings file script.
 
 ## Flag argument pairings
 
-For the purpose of this documentation a flag is anything that starts with a `--` and the argument is what the user provides after the flag. For all flags it is assumed the argument is provided a space after the flag. For instance `--SID fake-001` would tell the pipeline that the subject identifier is `fake-001` while `--VISIT fake-001` would tell the pipeline that the session identifier is `fake-001`.
+As stated in the quickstart guide, a flag is defined as anything that starts with a `--` while the argument is what the user provides after the flag. 
+
+For all flags it is assumed the argument is provided a space after the flag. 
+
+For instance `--SID fake-001` would tell the pipeline that the subject identifier is `fake-001` while `--VISIT fake-001` would tell the pipeline that the session identifier is `fake-001`.
 
 ### Required Arguments
 
-This section contains the **minimum** required flag argument pairings necessary to run the tool with default settings for all other arguments. This tool will fail to execute if any of these are missing.
+This section contains the **minimum** required flag argument pairings necessary to run the tool with default settings for all other arguments. 
+
+
+In other words, TOTS will fail to execute if any of these are missing.
+
+
+Many of these flag-argument pairings were described in the quickstart guide as well. 
+
 
 #### Session Metadata
 
@@ -53,7 +70,8 @@ These flags control where the tool runs and how it handles files. They are typic
 | `--simnibs_version` | Version string for SimNIBS | `3` |
 | `--dry_run` | Validate settings and paths without executing or submitting jobs. | - |
 
-**Note for dry_run**: *This flag doesn't require a follow up argument. When you inlude this flag simply move on to the next flag argument pairing.*
+**Note for dry_run**: *This flag doesn't require a follow up argument. After including this flag you may simply move on to the next flag argument pairing on the next line of the script.*
+
 
 #### Search Space & ROI Filtering
 
@@ -139,6 +157,9 @@ This defines the percentile of the E-field magnitude to be considered. For examp
 ## Available TMS Coils
 
 **(Pulled from the SimNIBS repository updated Sept 30, 2025)**  
+
+TOTS is capable of selecting an optimal TMS target using a variety of different coils. 
+
 Use one of the following values with the `--coil_name` flag.
 
 ---
@@ -202,13 +223,16 @@ Specify any coil from the lists above:
 
 ## Settings Script setup
 
-To use this tool in a reproducable way it is recommended to create a bash script that contains all of the desired arguments and settings which are desired. It is possible to run this software from the command line using the desired arguments however this is discouraged for lack of ease while troubleshooting and rerunning.
+To use this tool in a reproducable way, it is recommended to create a bash script that contains all of the desired arguments and settings which are desired. It is possible to run this software from the command line using the desired arguments however this is discouraged for lack of ease while troubleshooting and rerunning.
 
-A settings script begins with the path to where your cloned version of Simnibs Cifti Tools is calling the settings_file_reader.sh.
+A settings script begins with the path to where your cloned version of TOTS is calling the settings_file_reader.sh script. 
+
+The example below shows the full path to the settings_file_reader.sh script within my cloned version of TOTS:
 
 ```bash
 /projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools/preprocessing/settings_file_reader.sh
 ```
+
 
 From here you add the argument with its matching response like below.
 
@@ -227,7 +251,7 @@ bash test_settings_script.sh
 
 ### Sample settings file
 
-To use replace each placeholder with the actual path to your data or the actual subject and session identifier.
+To use, replace each placeholder with the actual path to your data or the actual subject and session identifier.
 
 ```bash
 path_to_sct_repo=/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools
