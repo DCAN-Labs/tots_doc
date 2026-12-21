@@ -1,22 +1,27 @@
 # Modularized Tools
 
-There are several features in the TOTS GitHub repository that are modularized and can be run independently of the whole pipeline if desired.
+There are several features in the TOTS GitHub repository that are modularized. In other words, they can be run independently of the whole TOTS pipeline if desired.
 
-## Resample fMRIPrep native surfaces to 32k resolution
+## 1. Script to resample fMRIPrep native surfaces to 32k resolution
 
-Script location: `simnibs_cifti_tools/preprocessing/resample_native_surfaces.sh`
-Inputs:
+If your fMRIprep surface files are in a higher resolution than 32k, you may use this script to resample them to 32k. 
+
+###Script location: `simnibs_cifti_tools/preprocessing/resample_native_surfaces.sh`
+
+###Inputs:
+
 The below inputs are positional paths.
-Usage: `resample_native_surfaces.sh <path_fMRIprep_surfaces> <path_template_files>`
 
-* Needs the path to where the fMRIprep surfaces are
-  * Also needs this file *hemi-{L,R}_space-fsLR_desc-msmsulc_sphere.surf.gii to be at the same path pointed to
-* Path to the Template files directory. Can be downloaded from [templateflow/tpl-fsLR](https://github.com/templateflow/tpl-fsLR)
+* <path_fMRIprep_surfaces> = The path to where the fMRIprep surfaces are.
+ 
+  The path for the fMRIprep surface area needs to include this file *hemi-{L,R}_space-fsLR_desc-msmsulc_sphere.surf.gii. 
 
-Outputs: to the same path
+* <path_template_files> = Path to the template files directory. You may downloaded this from [templateflow/tpl-fsLR](https://github.com/templateflow/tpl-fsLR). 
 
-* States which files have been made in the terminal
-* Saves a log of this as resample_log.txt in the directory where you run the resample_native_surfaces.sh script.
+
+###To use: Once you are in the script location directory, type the name of the script and supply the full paths to your fMRIprep surfaces and template files: 
+
+`resample_native_surfaces.sh <path_fMRIprep_surfaces> <path_template_files>`
 
 Example:
 
@@ -26,21 +31,27 @@ Example:
   /projects/standard/miran045/shared/code/external/templateflow/tpl-fsLR
 ```
 
-## Convert annot files (aparc dlabel.nii generation)
+###Outputs: Will be in the same directory as working directory
 
-Script location: `simnibs_cifti_tools/preprocessing/make_annot_dlabel.sh`
-Inputs:
-Usage: `make_annot_dlabel.sh <ids> <output_dir> <s3_bucket_freesurfer> <session>`
+* States which files have been made in the terminal
+* Saves a log of this as resample_log.txt in the directory where you run the resample_native_surfaces.sh script.
 
-* ids #Everything after sub-
-* output_dir #Recommended place is where the other fmriprep_anat_derivitives_dir is
-* s3_bucket # the location where sourcedata/freesurfer for the subject is
-* session
 
-Outputs:
 
-* where the aparc dlabels have been made and are being stored
-* States which files have been made in the terminal. Also saved as make_annot_dlabel_log.txt in the directory where you run make_annot_dlabel.sh
+##2. Convert annot files to aparc dlabel.nii files
+
+This script converts annot files generated from the fMRI prep pipeline into aparc dlabel.nii files.
+
+###Script location: `simnibs_cifti_tools/preprocessing/make_annot_dlabel.sh`
+
+###Inputs:
+
+* <ids> = subject ids excluding the sub- prefix
+* <output_dir> =  the path to where the fmriprep_anat_derivitives_dir is
+* <s3_bucket> = the path to where sourcedata/freesurfer directory for the subject is
+* <session> = session label (01, 02, or combined)
+
+###Usage: `make_annot_dlabel.sh <ids> <output_dir> <s3_bucket_freesurfer> <session>`
 
 Example:
 
@@ -51,6 +62,13 @@ Example:
   s3://recode-rawdata/derivatives/fmriprep/sub-TCBXX/sourcedata/freesurfer/sub-TCBXX/ \
   ses-Y
 ```
+
+###Outputs:
+
+* where the aparc dlabels have been made and are being stored
+* States which files have been made in the terminal. Also saved as make_annot_dlabel_log.txt in the directory where you run make_annot_dlabel.sh
+
+
 
 ## Aux Tools
 

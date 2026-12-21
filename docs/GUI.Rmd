@@ -1,0 +1,84 @@
+# Using TOTS GUI
+
+We have also developed a graphical user interface (GUI) that allows users to run TOTS without creating any bash scripts. 
+
+The following tab will provide the necessary information to use the GUI to run TOTS. 
+
+For more in-depth information on the TOTS GUI, please see the TOTS GUI ReadMe file found below: 
+
+```bash
+/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools/GUI/TOTS/README.md
+```
+
+### GUI Environment Set Up
+
+Step 1. Load up python environment
+
+This can be done by typing the following into the command line: 
+
+```bash
+Python3 -m pip install numpy nilabel matplotlib
+```
+Step 2. Clone the TOTS repository and move to your cloned TOTS repo
+
+To clone the TOTS repository, run the following from your working directory: 
+
+```bash
+git clone https://github.com/DCAN-Labs/simnibs_cifti_tools.git
+```
+
+
+Step 3. Open the TOTS GUI python script
+
+Once in the cloned TOTS repo, this can be done by typing the following into the command line: 
+
+```bash
+python3 TOTS_gui.py
+```
+The GUI should launch and look like this: 
+
+**insert picture of GUI below**
+
+Step 4 (option 1). Use the 
+
+A sample config file can be found in 
+
+```bash
+/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools/templates/sample_config_file.sh
+```
+
+Step 4 (option 2) Use the Browse and Load Data 
+
+**Note: when usin this option, the data must be organized in a particular manner. Consult the TOTS GUI ReadMe file (Line 41) for a breakdown on the expected data structure. **
+
+The TOTS GUI will expect your loaded data to follow the following naming conventions for subject ID and session:
+
+sub-<SID> ses-<VISIT>
+
+### GUI Visualization and Configurations
+
+The TOTS GUI provides a brain visualization figure on the right hand panel that reflects changes made to the various configurations made on the left hand panel. 
+
+The right hand panel also provides options to change (1) which surface or dlabel files are used, (2) what view of the brain to show, (3)
+
+
+
+
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.

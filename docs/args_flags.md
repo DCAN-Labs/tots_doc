@@ -1,8 +1,8 @@
-# Arguments and Flags
+# Additional Flags
 
-The quickstart guide covers many of the required arguments based on the template settings script. This includes the flags and arguments provided in the below session metadata, native surface files, and volumetric/label files sections detailed in this Arguments and Flags tab.  
+The quickstart guide covered many of the required arguments based on the template settings script. This includes the flags and arguments in the session metadata, native surface files, and volumetric/label files detailed on this Arguments and Flags tab.  
 
-This guide is organized into a full argument tables as well as sections that break this down based on required, targeting options, and hardware configuration. 
+This guide provides more technical detail on all available flags in the form of flag-argument tables. The flags are organized by whether (1) they are required for TOTS to run, (2) they specify targeting options, or (3) they specify hardware configuration. 
 
 Next, we have included documentation regarding available options for TMS coil selection for simulations. 
 
@@ -221,72 +221,6 @@ Specify any coil from the lists above:
 --coil_name Magstim_70mm_Fig8.ccd
 ```
 
-## Settings Script setup
-
-To use this tool in a reproducable way, it is recommended to create a bash script that contains all of the desired arguments and settings which are desired. It is possible to run this software from the command line using the desired arguments however this is discouraged for lack of ease while troubleshooting and rerunning.
-
-A settings script begins with the path to where your cloned version of TOTS is calling the settings_file_reader.sh script. 
-
-The example below shows the full path to the settings_file_reader.sh script within my cloned version of TOTS:
-
-```bash
-/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools/preprocessing/settings_file_reader.sh
-```
-
-
-From here you add the argument with its matching response like below.
-
-```bash
-simnibs_cifti_tools/preprocessing/settings_file_reader.sh \
---SID sub-fake01
-```
-
-This process continues ensuring you add a `\` symbol a space after the prior argument pairing then starting the next argument on a new line until you have completed adding all of the required arguments and updated the targeting options for the specific task.
-
-Save this script with any file name you would like. This script gets executed to start the process. Below is a sample way to do so if the script were named **test_settings_script.sh**
-
-```bash
-bash test_settings_script.sh
-```
-
-### Sample settings file
-
-To use, replace each placeholder with the actual path to your data or the actual subject and session identifier.
-
-```bash
-path_to_sct_repo=/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools
-
-${path_to_sct_repo}/preprocessing/settings_file_reader.sh \
---SID sub-fake01 \
---VISIT ses-fake01 \
---OUTPUT_FOLDER /full_path/desried_simulations_output_location \
---P_SCT_REPO ${path_to_sct_repo} \
---work_location /full_path/desired_work_location/sub-fake01 \
---brain_target all \
---threshold 99.5 \
---P_F_dlabel /full_path/data/TemplateMatching/sub-fake01/sub-fake01_ses-fake01_task-restMENORDICrmnoisevols_space-fsLR_den-91k_desc-denoised_bold_spatially_interpolated_template_matched_Zscored_scanthresh3_recolored.dlabel.nii \
---P_A_dlabel /full_path/input_data/sub-fake01/fake01.aparc.32k_fs_LR.dlabel.nii \
---P_A_dlabel_2009 /full_path/input_data/sub-fake01/fake01.aparc.a2009s.32k_fs_LR.dlabel.nii \
---P_T1w /full_path/data/ses-fake01/anat/sub-fake01_ses-fake01_run-01_T1w.nii.gz \
---P_T2w /full_path/data/ses-fake01/anat/sub-fake01_ses-fake01_run-01_T2w.nii.gz \
---P_L_mdthk_native /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_hemi-L_desc-msmsulc_midthickness.surf.gii \
---P_R_mdthk_native /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_hemi-R_desc-msmsulc_midthickness.surf.gii \
---P_L_pial_native /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_hemi-L_desc-msmsulc_pial.surf.gii \
---P_R_pial_native /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_hemi-R_desc-msmsulc_pial.surf.gii \
---P_L_white_native /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_hemi-L_desc-msmsulc_white.surf.gii \
---P_R_white_native /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_hemi-R_desc-msmsulc_white.surf.gii \
---path_L_inflated /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_L_desc-hcp_inflated.surf.gii \
---path_R_inflated /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_R_desc-hcp_inflated.surf.gii \
---P_L_mdthk_atlas /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_L_desc-hcp_midthickness.surf.gii \
---P_R_mdthk_atlas /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_R_desc-hcp_midthickness.surf.gii \
---P_L_pial_atlas /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_L_pial.surf.gii \
---P_R_pial_atlas /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_R_pial.surf.gii \
---P_L_white_atlas /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_L_white.surf.gii \
---P_R_white_atlas /full_path/input_data/sub-fake01/sub-fake01_ses-fake01_run-01_space-fsLR_den-32k_R_white.surf.gii \
---scan_islands 1 \
---coil_name 'Magstim_70mm_Fig8.ccd' \
---find_the_best_by percent_target_covered;
-```
 
 ## Full flag available flags table
 

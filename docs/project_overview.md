@@ -1,8 +1,8 @@
 # TMS Optimal Target Selection (TOTS)  Overview 
 
-TOTS is an end-to-end standardized toolbox for TMS coil localization informed by individualized functional targets. It is built on top of Simnibs, a tool to simulate electric field propagation in the brain using finite element models (FEM) (Saturnino et al. 2019) as well a pipeline for preprocessing fMRI data [ABCD-HCP], (https://github.com/DCAN-Labs/abcd-hcp-pipeline) or [fMRIPrep](https://fmriprep.org/en/stable/).
+TOTS is an end-to-end standardized toolbox for TMS coil localization informed by individualized functional targets. It is built on top of Simnibs, a tool to simulate electric field propagation in the brain using finite element models (FEM) (Saturnino et al. 2019), as well a pipeline for preprocessing fMRI data [ABCD-HCP], (https://github.com/DCAN-Labs/abcd-hcp-pipeline) or [fMRIPrep](https://fmriprep.org/en/stable/).
 
-The main output of this pipeline are optimized coil placements for the desired brain region specified at startup and can be directly uploaded into Brainsight's TMS neuronavigation system [Brainsight](https://brainbox-neuro.com/products/brainsight-tms-navigation). 
+The main output of this pipeline are optimized TMS coil placements for the desired brain region specified at startup. These optimal coil placements can be directly uploaded into Brainsight's TMS neuronavigation system [Brainsight](https://brainbox-neuro.com/products/brainsight-tms-navigation). 
 
 In addition, there are additional visualization outputs generated to aid in decision making when determining which of the top 3 targets to use.
 
@@ -33,7 +33,7 @@ This pipeline operates in 3 main stages. These stages are all linked together th
 
 ### Stage 1: FEM Generation
 
-In this stage of the pipeline a Finite Element Model (FEM) gets generated based on user provided T1, and T2 MR images. 
+In this stage of the pipeline a Finite Element Model (FEM) gets generated based on user provided T1, and T2 MR images.
 
 The FEM generation is performed through [headreco](https://simnibs.github.io/simnibs/build/html/documentation/command_line/headreco.html) since we utilize a Simnibs 3 container to do so. 
 
