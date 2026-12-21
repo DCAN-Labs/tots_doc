@@ -8,13 +8,6 @@ Next, we have included documentation regarding available options for TMS coil se
 
 Finally, we have included documentation about settings file setup with a sample settings file script.
 
-## Flag argument pairings
-
-As stated in the quickstart guide, a flag is defined as anything that starts with a `--` while the argument is what the user provides after the flag. 
-
-For all flags it is assumed the argument is provided a space after the flag. 
-
-For instance `--SID fake-001` would tell the pipeline that the subject identifier is `fake-001` while `--VISIT fake-001` would tell the pipeline that the session identifier is `fake-001`.
 
 ### Required Arguments
 
