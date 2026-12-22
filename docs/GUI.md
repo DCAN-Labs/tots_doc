@@ -71,19 +71,23 @@ words and hemisphere markers shown above. In other words, surface names must inc
 
 
 **Required for GUI processing:** 
+ 
   1. one functional dlabel (`func`, `functional`, or `bold` in the name), 
+ 
   2. one aparc dlabel, 
+ 
   3. left/right midthickness surfaces.
   
   
 **Aparc choice:** when both standard and a2009s aparc dlabels are present, the a2009s file is used for processing.
 
 **Optional for GUI processing:** 
+  
   - T1w/T2w volumes and left/right pial,inflated, and white surfaces. 
   
-      - The simulations wrapper created by **Save** additionally requires T1w and left/right pial and white surfaces. 
+  - The simulations wrapper created by **Save** additionally requires T1w and left/right pial and white surfaces. 
       
-      - Pial and inflated surfaces enable OTaS preview figures; without both pairs, the OTaS wrapper skips that optional figure step.
+  - Pial and inflated surfaces enable OTaS preview figures; without both pairs, the OTaS wrapper skips that optional figure step.
 
 
 **Step 4 (option 1).** Load the data using the .config tab
@@ -96,7 +100,7 @@ A sample config file can be found in
 
 **Step 4 (option 2)** Load the data using the Browse and Load Data tab
 
-**Note: when using this option, the data must be organized in a particular manner. Consult the TOTS GUI ReadMe file (Line 41) for a breakdown on the expected data structure. **
+**Note: when using this option, the data must be organized in a particular manner. Consult the TOTS GUI ReadMe file (Line 41) for a breakdown on the expected data structure.**
 
 The TOTS GUI will expect your loaded data to follow the following naming conventions for subject ID and session:
 
@@ -129,24 +133,26 @@ The right hand panel also provides options to change (1) which surface or dlabel
 The Save option allows you to save your inclusion table .csv file, a pipeline config file, and a simulation wrappers config file. 
 
 The Advanced Save feature allows you to save additional files such as: 
-* grayordinate .csv file
-* MATLAB .csv file
-* Inclusion table
-* Targeting config json file
-* Pipeline config .sh file
+ 
+ - grayordinate .csv file
+ - MATLAB .csv file
+ - Inclusion table
+ - Targeting config json file
+ - Pipeline config .sh file
 
 
 ### Advanced Settings
 
 The Advanced Settings feature opens a new tab where you can change various pipeline settings including: 
-* Output folder path 
-* TOTS repo path
-* SimNIBS container path
-* Coil type
-* Threshold
-* SimNIBS version
-* Optimization type
-* Include SCAN islands
+ 
+ - Output folder path 
+ - TOTS repo path
+ - SimNIBS container path
+ - Coil type
+ - Threshold
+ - SimNIBS version
+ - Optimization type
+ - Include SCAN islands
 
 ### Exploring Outputs
 
@@ -159,7 +165,7 @@ The Advanced Settings feature opens a new tab where you can change various pipel
 | `{SID}_index_hemi_lobe.csv` | Index-to-hemisphere/lobe map |
 | `aparc/{SID}_table_native_aparc_2009.csv` | Aparc ROI table for MATLAB |
 
-<sub-id>_LRdlabel_table_func.csv is used by the TOTS pipeline to make the <sub-id>_inclusion_table.csv. 
+`<sub-id>_LRdlabel_table_func.csv` is used by the TOTS pipeline to make the `<sub-id>_inclusion_table.csv`. 
 
 **Wrapper Outputs**
 | File | Purpose |
@@ -169,24 +175,25 @@ The Advanced Settings feature opens a new tab where you can change various pipel
 | `start_TOTS_pipeline.sh` | Submits the wrappers as dependent Slurm jobs |
 | `{SID}_config.sh` | Pipeline settings (loadable back into the GUI) |
 
-<sub-id>_simulations_wrapper is used to generate all the simulation runs and submit to the job submitter. 
+`<sub-id>_simulations_wrapper` is used to generate all the simulation runs and submit to the job submitter. 
 
-<sub-id>_OTaS_wrapper.m is used to determine the optimal coordinate. 
+`<sub-id>_OTaS_wrapper.m` is used to determine the optimal coordinate. 
 
-start_TOTS_pipeline.sh is used to execute the optimal target selection. 
+`start_TOTS_pipeline.sh` is used to execute the optimal target selection. 
 
-{SID}_config.sh is a script saving your saved inclusion rules and other settings. You can reload it back into the GUI by using the load .config file feature. 
+`{SID}_config.sh` is a script saving your saved inclusion rules and other settings. You can reload it back into the GUI by using the load .config file feature. 
 
 ### Running TOTS
 
 Now that all 7 outputs are created, we simply need to execute the start_TOTS_pipeline.sh script. 
 
 From wherever you saved your outputs, run: 
+
 ```bash
 bash start_TOTS_pipeline.sh
 ```
 
-This will submit output {short_sid}_OTaS_wrapper.m as a dependency of {SID}_simulations_wrapper.sh
+This will submit output `{short_sid}_OTaS_wrapper.m` as a dependency of `{SID}_simulations_wrapper.sh`
 
 
 **Note** When **Islands** is checked and the functional dlabel, pial, inflated, and

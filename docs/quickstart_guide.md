@@ -172,7 +172,7 @@ To run the pipeline simply execute your settings script.
 
 If you saved the script as `settings_file.sh`, this can be done by typing `bash settings_file.sh` 
 
-## Expected Outputs
+## Outputs
 
 Once a run is completed, all the files will be saved in the folder you defined as the work_location folder in the settings script. Within the work_location folder, nested subjectID and visitID folders will be created. 
 
@@ -182,7 +182,13 @@ For instance, if the setting script defined:
 
 then the output folder for the optimal targets would be `/full_path/desired_work_location/sub-fake01/sub-fake01_OTaS`). 
 
-From here, the outputs from TOTS will follow the following folder structure:
+Within the output directory, TOTS generates a folder for intermediary outputs and a folder for optimal targets. 
+
+The intermediaries folder contains dlabel islands and e-fields detailing the percent e-field preserved within each network. 
+
+The optimal target folder contains the main deliverables, including optimal targets, e-field dscalars, and brainsight files for each target network. 
+
+An example output tree is shown below:
 
 ```markdown
 ├── /home/sub-fake01_OTaS  
