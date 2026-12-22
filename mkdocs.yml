@@ -1,4 +1,4 @@
-site_name: Simnibs Cifti Tools 
+site_name: TMS Optimal Target Selection (TOTS)
 
 theme: 
   name: readthedocs
@@ -42,14 +42,15 @@ nav:
   - Overview: project_overview.md 
   - Installation: Installation.md 
   - Quickstart Guide: quickstart_guide.md
-  - Users Guide: args_flags.md
+  - Graphical User Interface Guide: GUI.md
+  - Customization Options: args_flags.md
   - Outputs: outputs.md
   - Modularized Tools: Utilities.md 
   - Tutorials: default_example.md
   - Processing Guides: sample_usage.md
   - Troubleshooting: troubleshooting.md
   - Contributors: contributors.md
-  - THANK YOU FOR USING SCT:
+  - THANK YOU FOR USING TOTS:
       - _____: blank.md
 
   # - Required Imaging Files: dependancies.md

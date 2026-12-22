@@ -1,12 +1,12 @@
 # Additional Flags
 
-The quickstart guide covered many of the required arguments based on the template settings script. This includes the flags and arguments in the session metadata, native surface files, and volumetric/label files detailed on this Arguments and Flags tab.  
+TOTS is capable of customizing various search parameters with user specified flags and arguments. The quickstart guide covered many of the required arguments based on the template settings script. This includes the flags and arguments for the session metadata, native surface files, and volumetric/label files.   
 
-This guide provides more technical detail on all available flags in the form of flag-argument tables. The flags are organized by whether (1) they are required for TOTS to run, (2) they specify targeting options, or (3) they specify hardware configuration. 
+This guide provides more technical detail on all available flags in the form of flag-argument tables. The flags are organized by whether:
+(1) they are required for TOTS to run, 
+(2) they specify targeting options, or
+(3) they specify hardware configuration. 
 
-Next, we have included documentation regarding available options for TMS coil selection for simulations. 
-
-Finally, we have included documentation about settings file setup with a sample settings file script.
 
 
 ### Required Arguments

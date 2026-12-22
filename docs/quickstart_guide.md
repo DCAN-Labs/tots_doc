@@ -11,11 +11,11 @@ Please see the documentation section regarding [settings script setup](./args_fl
 
 There will be three main steps to set up your TOTS setting script:
 
-Step 1: Create a new bash script in your favorite text editor.
+### Step 1: Create a new bash script in your favorite text editor.
 
-Step 2: Copy and paste the Template Settings Script content from below.
+### Step 2: Copy and paste the Template Settings Script content from below.
 
-Step 3: Replace the arguments on the right side of each flag with the full paths for each file. 
+### Step 3: Replace the arguments on the right side of each flag with the full paths for each file. 
 
 For the purpose of this documentation, a flag is anything that starts with a `--` and the argument is what the user provides after the flag. 
 
@@ -28,7 +28,7 @@ while `--VISIT ses-fake02` would tell the pipeline that the session identifier i
 We will break down the content of the template script chunk by chunk in the following sections. 
 
 
-### Template Settings Script
+## Template Settings Script
 
 To run TOTS, we recommend using a settings script that utilizes the following structure: 
 

@@ -33,7 +33,7 @@ This pipeline operates in 3 main stages. These stages are all linked together th
 
 ### Stage 1: FEM Generation
 
-In this stage of the pipeline a Finite Element Model (FEM) gets generated based on user provided T1, and T2 MR images.
+In this stage of the pipeline, a Finite Element Model (FEM) gets generated based on user provided T1 and T2 MR images. 
 
 The FEM generation is performed through [headreco](https://simnibs.github.io/simnibs/build/html/documentation/command_line/headreco.html) since we utilize a Simnibs 3 container to do so. 
 
