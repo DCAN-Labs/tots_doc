@@ -56,4 +56,4 @@ This process takes between 10 minutes and 20 hours depending on the amount of si
 ## Notes
 
 For more information regarding setup see [Installation](./Installation.md).
-For more information regarding potential settings see [Users Guide](./args_flags.md).
+For more information regarding potential settings see [Customization Options](./args_flags.md).

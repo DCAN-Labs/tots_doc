@@ -206,20 +206,21 @@ if the functional dlabel and/or surfaces inputs are missing, it falls back to th
 
 - **"Expected a subject/session folder containing anat/ and dlabel/"**:
  
-  select the `ses-*` folder itself, not the subject or project folder.
+  Select the `ses-*` folder itself, not the subject or project folder.
+
 - **Required files missing**: 
   
-  check the role words in the filenames
+  Check the role words in the filenames
   (`func`/`bold` for the functional dlabel, `midthickness` for surfaces).
   
 - **GUI fails to open headlessly**:
   
-  run it on a machine with a display, or use
+  Run it on a machine with a display, or use
   `ssh -X` forwarding.
   
 - **Wrapper warnings on Save**: 
    
-   confirm the SCT repo path contains
+   Confirm the SCT repo path contains
   `wrapper_wip.sh`, `postprocessing/OTaS_template_v2.m`, and the referenced
   `Scripts_processing/` scripts, and that the SimNIBS container path exists.
 

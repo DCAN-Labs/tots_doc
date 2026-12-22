@@ -1,7 +1,7 @@
 # Troubleshooting
 
 
-## I want to change my target after already running ToTS
+## What if I want to change my target after already running TOTS?
 
 This section will help explain what to do if the user has already ran TOTS and obtained optimal targets but wants to change their `--brain_target` or redefine their inclusion criteria for which coordinates are to be simulated and considered for optimal targeting.
 

@@ -61,7 +61,7 @@ Alternatively this `.sif` file can be added to an S3 bucket or hosted
 
 
 
-### Step 4: Clone TOTS from [Github repository](https://github.com/DCAN-Labs/simnibs_cifti_tools) into your working directory. 
+### Step 4: Clone TOTS from [Github repository NOT updated yet](https://github.com/DCAN-Labs/simnibs_cifti_tools) into your working directory. 
 
 To clone the TOTS repository, run the following from your working directory: 
 
@@ -76,5 +76,5 @@ This software was built and developed on MSI and relies heavily on the resources
 
 # Set up for MSI user 
 
-1. There is a current working version that was cloned from the [Github repository](https://github.com/DCAN-Labs/simnibs_cifti_tools) located at: `/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/production_branch/simnibs_cifti_tools`
+1. There is a current working version that was cloned from the [Github repository NOT updated yet](https://github.com/DCAN-Labs/simnibs_cifti_tools) located at: `/projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/production_branch/simnibs_cifti_tools`
 2. This installation relies on a containerized Simnibs version 3 existing at `/projects/standard/faird/shared/code/internal/pipelines/container_simnibs/sing_test_simnibs_alone_debian.sif` plus the existing matlab installation version.
