@@ -52,7 +52,7 @@ mv *.{gii,nii,gz} resources
 
 ### Sample settings script for this example
 
-The sample settings file script viewable below is where all key settings get set through flags and arguments. See [Arguments and Flags](args_flags.md) for additional details.
+The sample settings file script viewable below is where all key settings get set through flags and arguments. See [Customization Options](args_flags.md) for additional details.
 
 ```bash
 #!/bin/bash
@@ -83,7 +83,7 @@ ${path_to_sct_repo}/preprocessing/settings_file_reader.sh \
 --path_R_inflated ${data_dir}/MSC06.R.inflated.32k_fs_LR.surf.gii
 ```
 
-*For other usages update the flags in your saved script appropriately based on [argument and flags](./args_flags#arguments-and-flags.md).*
+*For other usages, update the flags in your saved script appropriately based on [Customization Options](./args_flags#arguments-and-flags.md).*
 
 ### Starting TOTS
 

@@ -6,20 +6,28 @@ There are several features in the TOTS GitHub repository that are modularized. I
 
 If your fMRIprep surface files are in a higher resolution than 32k, you may use this script to resample them to 32k. 
 
-###Script location: `simnibs_cifti_tools/preprocessing/resample_native_surfaces.sh`
+**Script location:**
+
+`simnibs_cifti_tools/preprocessing/resample_native_surfaces.sh`
 
 ###Inputs:
 
 The below inputs are positional paths.
 
-* <path_fMRIprep_surfaces> = The path to where the fMRIprep surfaces are.
+1. `<path_fMRIprep_surfaces>` = The path to where the fMRIprep surfaces are.
  
-  The path for the fMRIprep surface area needs to include this file *hemi-{L,R}_space-fsLR_desc-msmsulc_sphere.surf.gii. 
+  The path for the fMRIprep surface area needs to include this file:
+  
+  `*hemi-{L,R}_space-fsLR_desc-msmsulc_sphere.surf.gii`
 
-* <path_template_files> = Path to the template files directory. You may downloaded this from [templateflow/tpl-fsLR](https://github.com/templateflow/tpl-fsLR). 
+2. `<path_template_files>` = Path to the template files directory. 
+
+  You may downloaded this from [templateflow/tpl-fsLR](https://github.com/templateflow/tpl-fsLR). 
 
 
-###To use: Once you are in the script location directory, type the name of the script and supply the full paths to your fMRIprep surfaces and template files: 
+**To execute:**
+
+Once you are in the script location directory, type the name of the script and supply the full paths to your fMRIprep surfaces and template files: 
 
 `resample_native_surfaces.sh <path_fMRIprep_surfaces> <path_template_files>`
 
@@ -31,10 +39,12 @@ Example:
   /projects/standard/miran045/shared/code/external/templateflow/tpl-fsLR
 ```
 
-###Outputs: Will be in the same directory as working directory
+###Outputs: 
 
-* States which files have been made in the terminal
-* Saves a log of this as resample_log.txt in the directory where you run the resample_native_surfaces.sh script.
+Will be in the same directory as working directory
+
+* The terminal will state which files have been made
+* The script also saves a log of this as resample_log.txt in the directory where you run the resample_native_surfaces.sh script.
 
 
 
@@ -42,16 +52,20 @@ Example:
 
 This script converts annot files generated from the fMRI prep pipeline into aparc dlabel.nii files.
 
-###Script location: `simnibs_cifti_tools/preprocessing/make_annot_dlabel.sh`
+**Script location:**
+
+`simnibs_cifti_tools/preprocessing/make_annot_dlabel.sh`
 
 ###Inputs:
 
-* <ids> = subject ids excluding the sub- prefix
-* <output_dir> =  the path to where the fmriprep_anat_derivitives_dir is
-* <s3_bucket> = the path to where sourcedata/freesurfer directory for the subject is
-* <session> = session label (01, 02, or combined)
+1. `<ids>` = subject ids excluding the sub- prefix
+2. `<output_dir>` =  the path to where the fmriprep_anat_derivitives_dir is
+3. `<s3_bucket>` = the path to where sourcedata/freesurfer directory for the subject is
+4. `<session>` = session label (01, 02, or combined)
 
-###Usage: `make_annot_dlabel.sh <ids> <output_dir> <s3_bucket_freesurfer> <session>`
+**To Execute:**
+
+`make_annot_dlabel.sh <ids> <output_dir> <s3_bucket_freesurfer> <session>`
 
 Example:
 
@@ -65,8 +79,8 @@ Example:
 
 ###Outputs:
 
-* where the aparc dlabels have been made and are being stored
-* States which files have been made in the terminal. Also saved as make_annot_dlabel_log.txt in the directory where you run make_annot_dlabel.sh
+1. creates aparc dlabel.nii file in your specified output directory
+2. States which files have been made in the terminal. Also saved as make_annot_dlabel_log.txt in the directory where you run make_annot_dlabel.sh
 
 
 
@@ -142,16 +156,25 @@ Arguments:
 ```
 
 ## Cifti to Volume (Atlas and Native)
-- Description : Map the content of a cifti file (dscalars, pscalars, dlabels) into a volume file (yes, no white matter) in both atlas space and in native space. White matter would be filled with NaN's. (check if nifti accept NaN's)
-This convertion includes cortical and subcortical structures
-- Input
-    - Mandatory
-      - Cifti file , File that contain the values to be mapped into the volume. 
-      - Cortical ribbons (pial and white matter, left and right)
-      - Subject Volume reference (can be native or atlas, but same as used in the cifti file used as input)
-    - Optional
-      - Atlas to native transformation matrix
-- Outputs : Output volume in same space 
+
+You can use this script to map the content of a cifti file (e.g. dscalars, pscalars, dlabels) into a volume file (yes, no white matter) in both atlas space and in native space. White matter would be filled with NaN's. (check if nifti accept NaN's)
+This conversion includes cortical and subcortical structures. 
+
+### Inputs
+
+    - Mandatory Inputs:
+      1. Cifti file , File that contain the values to be mapped into the volume. 
+      2. Cortical ribbons (pial and white matter, left and right)
+      3. Subject Volume reference (can be native or atlas, but should match the space used in the cifti file inpug)
+    
+    - Optional Inputs:
+      1. Atlas to native transformation matrix
+
+### Outputs
+
+Output volume in same space
+
+Will be in 
 
 ## Volume to Cifti (Atlas and Native)
 

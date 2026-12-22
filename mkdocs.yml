@@ -44,7 +44,7 @@ nav:
   - Quickstart Guide: quickstart_guide.md
   - Graphical User Interface Guide: GUI.md
   - Customization Options: args_flags.md
-  - Outputs: outputs.md
+  #- Outputs: outputs.md
   - Modularized Tools: Utilities.md 
   - Tutorials: default_example.md
   - Processing Guides: sample_usage.md

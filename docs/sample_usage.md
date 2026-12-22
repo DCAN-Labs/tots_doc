@@ -6,11 +6,12 @@ This guide walks you through processing OAT subjects with Simnibs Cifti Tools to
 ## Prerequisites
 
 Before starting, ensure you have:
-- fMRIprep outputs for the subject
-- XCPD outputs for the subject  
-- FreeSurfer outputs (recon-all completed)
-- Sufficient storage for intermediate and final outputs
-- Access to the required template files
+
+1. fMRIprep outputs for the subject
+2. XCPD outputs for the subject  
+3. FreeSurfer outputs (recon-all completed)
+4. Sufficient storage for intermediate and final outputs
+5. Access to the required template files
 
 ---
 
@@ -18,12 +19,13 @@ Before starting, ensure you have:
 
 Run the `make_annot_dlabel.sh` script to create annotation files from FreeSurfer outputs.
 
-### Usage
+### To execute:
+
 ```bash
 bash make_annot_dlabel.sh <subject_id> <output_dir> <path_freesurfer> <session>
 ```
 
-### Arguments
+### Inputs
 | Argument | Description |
 |----------|-------------|
 | `subject_id` | Subject ID (everything after "sub-", e.g., "OAT001") |
@@ -33,36 +35,48 @@ bash make_annot_dlabel.sh <subject_id> <output_dir> <path_freesurfer> <session>
 
 ### Required FreeSurfer Files
 The script expects the following files in your FreeSurfer directory:
-- `label/lh.aparc.annot`
-- `label/lh.aparc.a2009s.annot`
-- `label/rh.aparc.annot`
-- `label/rh.aparc.a2009s.annot`
-- `surf/lh.white`
-- `surf/rh.white`
+
+1. `label/lh.aparc.annot`
+2. `label/lh.aparc.a2009s.annot`
+3. `label/rh.aparc.annot`
+4. `label/rh.aparc.a2009s.annot`
+5. `surf/lh.white`
+6. `surf/rh.white`
 
 ---
 
 ## Step 2: Resample Native Surfaces
 
-Resample high-resolution native surfaces to 32k resolution for use by the pipeline. 
-**If this isn't already done by the imaging processing pipeline**
+Some imaging processing pipelines creat native surfaces at higher resolutions than 32k. Since, TOTS requires native surfaces at 32k resolution, we will need to resample them using the following script. 
 
-### Usage
+**Skip this step if the the imaging processing pipeline has already made native surfaces in 32k resolution**
+
+### Prerequisites
+
+1. fMRIprep outputs must include: 
+
+`*hemi-L_space-fsLR_desc-msmsulc_sphere.surf.gii`
+  and 
+`*hemi-R_space-fsLR_desc-msmsulc_sphere.surf.gii`
+
+2. Access to template files:
+  - `/projects/standard/miran045/shared/code/external/templateflow/tpl-fsLR/tpl-fsLR_hemi-L_den-32k_sphere.surf.gii`
+  - `/projects/standard/miran045/shared/code/external/templateflow/tpl-fsLR/tpl-fsLR_hemi-R_den-32k_sphere.surf.gii`
+
+
+### To Execute:
+
 ```bash
 bash resample_native_surfaces.sh <path_saved_files>
 ```
-
-### Prerequisites
-- fMRIprep outputs must include: `*hemi-L_space-fsLR_desc-msmsulc_sphere.surf.gii` and `*hemi-R_space-fsLR_desc-msmsulc_sphere.surf.gii`
-- Access to template files:
-  - `/projects/standard/miran045/shared/code/external/templateflow/tpl-fsLR/tpl-fsLR_hemi-L_den-32k_sphere.surf.gii`
-  - `/projects/standard/miran045/shared/code/external/templateflow/tpl-fsLR/tpl-fsLR_hemi-R_den-32k_sphere.surf.gii`
 
 ---
 
 ## Step 3: Create Subject Config Files
 
 Copy the template config file and customize it for your subject for both PFM and Probabilistic Atlas analyses:
+
+### To copy a template config file:
 
 ```bash
 cp /projects/standard/darro015/shared/projects/OAT/experiments/simnibs_cifti_tools/config_files/sub-OAT001_settings.config /projects/standard/darro015/shared/projects/OAT/experiments/simnibs_cifti_tools/config_files/sub-YOURSUBJECT_settings.config
@@ -77,7 +91,7 @@ Edit the config file to set:
 
 ## Step 4: Run the Pipeline
 
-Execute the Simnibs Cifti Tools pipeline for both PFM and Probabilistic Atlas analyses:
+Execute the TOTS pipeline for both PFM and Probabilistic Atlas analyses:
 
 ```bash
 bash /projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools/preprocessing/settings_file_reader.sh --config /projects/standard/darro015/shared/projects/OAT/experiments/simnibs_cifti_tools/config_files/sub-YOURSUBJECT_settings.config
@@ -89,14 +103,10 @@ bash /projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_to
 
 After the pipeline completes and you've reviewed the results, use the `prepare_results_for_box.sh` script to restructure and rename files for uploading to Box.
 
-### Usage
-```bash
-bash prepare_results_for_box.sh <target_dir> <destination_dir> <AMN_L_target> <AMN_R_target> <SCAN_L_target> <SCAN_R_target>
-```
+### To execute box script: 
 
-target_dir should be the same location as what was listed as work_location in your config file.
 
-### Arguments
+### Inputs
 | Argument | Description |
 |----------|-------------|
 | `target_dir` | Full path to the Simnibs Cifti Tools output directory |
@@ -105,6 +115,13 @@ target_dir should be the same location as what was listed as work_location in yo
 | `AMN_R_target` | Island number chosen for right AMN |
 | `SCAN_L_target` | Island number chosen for left SCAN |
 | `SCAN_R_target` | Island number chosen for right SCAN |
+
+```bash
+bash prepare_results_for_box.sh <target_dir> <destination_dir> <AMN_L_target> <AMN_R_target> <SCAN_L_target> <SCAN_R_target>
+```
+
+target_dir should be the same location as what was listed as work_location in your config file.
+
 
 ---
 

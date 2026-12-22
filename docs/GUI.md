@@ -37,7 +37,7 @@ python3 TOTS_gui.py
 ```
 The GUI should launch and look like this: 
 
-**insert picture of GUI below**
+![GUI interface](TOTS_gui_screenshot.png)
 
 **Step 4.** Ensure your data is organized in the following structure: 
 
