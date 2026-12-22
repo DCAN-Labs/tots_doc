@@ -1,6 +1,6 @@
 # Using TOTS GUI
 
-We have also developed a graphical user interface (GUI) that allows users to specify inclusion criteria and visualize brain targets before running TOTS.  
+We have also developed a graphical user interface (GUI) that allows users to specify inclusion criteria and visualize brain targets without having to write a settings file by hand.   
 
 The following tab will provide the necessary information to use the GUI to run TOTS. 
 
