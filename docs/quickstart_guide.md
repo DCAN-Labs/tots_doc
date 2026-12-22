@@ -4,8 +4,6 @@ The goal of this section is to help users get started using this tool as quickly
 
 While it is possible to run TOTS using the command line, it is strongly recommended to use a settings script. Compared to using the command line, using a settings script enables reproducibility and streamlines troubleshooting. 
 
-Please see the documentation section regarding [settings script setup](./args_flags.md#settings-script-setup) where all key settings get set through flags and arguments.
-
 This guide will help familiarize users with a basic TOTS setting script containing the essential flags and arguments to run TOTS. 
 
 ## Setting Script Set Up

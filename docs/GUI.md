@@ -39,7 +39,54 @@ The GUI should launch and look like this:
 
 **insert picture of GUI below**
 
-**Step 4 (option 1).** Use the load .config tab
+**Step 4.** Ensure your data is organized in the following structure: 
+
+```markdown
+sub-123/ 
+    ├── ses-01/
+        ├── anat/
+              ├── sub-123_ses-01_T1w.nii.gz
+              ├── sub-123_ses-01_T2w.nii.gz                         # optional
+              ├── sub-123_ses-01_hemi-L_midthickness.surf.gii
+              ├── sub-123_ses-01_hemi-R_midthickness.surf.gii
+              ├── sub-123_ses-01_hemi-L_pial.surf.gii               # optional
+              ├── sub-123_ses-01_hemi-R_pial.surf.gii               # optional
+              ├── sub-123_ses-01_hemi-L_inflated.surf.gii           # optional
+              ├── sub-123_ses-01_hemi-R_inflated.surf.gii           # optional
+              ├── sub-123_ses-01_hemi-L_white.surf.gii              # optional
+              ├── sub-123_ses-01_hemi-R_white.surf.gii              # optional
+        ├── dlabel/
+              ├── sub-123_ses-01_func.dlabel.nii
+              ├── sub-123_ses-01_aparc.dlabel.nii
+```
+
+Volumes must include `T1w`or `T2w` and use `.nii` or `.nii.gz`.
+
+The session folder must contain `anat/` and `dlabel/`; files are read directly
+from those folders. 
+
+File names may include extra descriptors, but keep the role
+words and hemisphere markers shown above. In other words, surface names must include `hemi-L` or `hemi-R` and the surface type
+(`midthickness`, `pial`, `inflated`, or `white`). 
+
+
+**Required for GUI processing:** 
+  1. one functional dlabel (`func`, `functional`, or `bold` in the name), 
+  2. one aparc dlabel, 
+  3. left/right midthickness surfaces.
+  
+  
+**Aparc choice:** when both standard and a2009s aparc dlabels are present, the a2009s file is used for processing.
+
+**Optional for GUI processing:** 
+  - T1w/T2w volumes and left/right pial,inflated, and white surfaces. 
+  
+      - The simulations wrapper created by **Save** additionally requires T1w and left/right pial and white surfaces. 
+      
+      - Pial and inflated surfaces enable OTaS preview figures; without both pairs, the OTaS wrapper skips that optional figure step.
+
+
+**Step 4 (option 1).** Load the data using the .config tab
 
 A sample config file can be found in 
 
@@ -47,14 +94,15 @@ A sample config file can be found in
 /projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools/templates/sample_config_file.sh
 ```
 
-**Step 4 (option 2)** Use the Browse and Load Data tab
+**Step 4 (option 2)** Load the data using the Browse and Load Data tab
 
 **Note: when using this option, the data must be organized in a particular manner. Consult the TOTS GUI ReadMe file (Line 41) for a breakdown on the expected data structure. **
 
 The TOTS GUI will expect your loaded data to follow the following naming conventions for subject ID and session:
 
+```bash
 sub-<SID> ses-<VISIT>
-
+```
 ### Inclusion Rules
 
 After loading in a config file, you may select which functional brain network, lobe, hemisphere, or grayordinate index to include.
@@ -74,6 +122,7 @@ The TOTS GUI provides a brain visualization figure on the right hand panel that 
 The right hand panel also provides options to change (1) which surface or dlabel files are used, (2) what view of the brain to show, (3) what hemi-lobe to show (colorcoded based on selected hemisphere inclusion rule), or (4) add an additional dlabel file using the plus button. 
 
 **Note: aparc and functional dlabel files have different carts. Thus, toggling between them will reset your cart.** 
+
 
 ### Save Options
 
@@ -101,22 +150,32 @@ The Advanced Settings feature opens a new tab where you can change various pipel
 
 ### Exploring Outputs
 
-**1.** An inclusion table .csv file which has columns showing the grayordinate index, ROI, coordinate, hemisphere, lobe, and whether it was included (1) or not (0). 
+**Intermediary Outputs.** 
 
-Intermediary Outputs: 
-**2.** <sub-id>_LRdlabel_table_func.csv 
-**3.** <sub-id>_inclusion_table.csv
-**4.** <sub-id>_index_hemi_lobe.csv
+| File | Purpose |
+|------|---------|
+| `{SID}_inclusion_table.csv` | Full cortical surface table with an inclusion flag |
+| `{SID}_LRdlabel_table_func.csv` | Selected cortical coordinates for the wrappers |
+| `{SID}_index_hemi_lobe.csv` | Index-to-hemisphere/lobe map |
+| `aparc/{SID}_table_native_aparc_2009.csv` | Aparc ROI table for MATLAB |
 
 <sub-id>_LRdlabel_table_func.csv is used by the TOTS pipeline to make the <sub-id>_inclusion_table.csv. 
 
-**5.** <sub-id>_simulations_wrapper
-This is used to generate all the simulation runs and submit to the job submitter. 
+**Wrapper Outputs**
+| File | Purpose |
+|------|---------|
+| `{SID}_simulations_wrapper.sh` | Slurm wrapper for the efield simulations |
+| `{short_sid}_OTaS_wrapper.m` | MATLAB wrapper for target optimization |
+| `start_TOTS_pipeline.sh` | Submits the wrappers as dependent Slurm jobs |
+| `{SID}_config.sh` | Pipeline settings (loadable back into the GUI) |
 
-**6.** <sub-id>_OTaS_wrapper.m
-This is used to determine the optimal coordinate. 
+<sub-id>_simulations_wrapper is used to generate all the simulation runs and submit to the job submitter. 
 
-**7.** start_TOTS_pipeline.sh
+<sub-id>_OTaS_wrapper.m is used to determine the optimal coordinate. 
+
+start_TOTS_pipeline.sh is used to execute the optimal target selection. 
+
+{SID}_config.sh is a script saving your saved inclusion rules and other settings. You can reload it back into the GUI by using the load .config file feature. 
 
 ### Running TOTS
 
@@ -127,7 +186,23 @@ From wherever you saved your outputs, run:
 bash start_TOTS_pipeline.sh
 ```
 
-This will submit output 6 as a dependency of output 5. 
+This will submit output {short_sid}_OTaS_wrapper.m as a dependency of {SID}_simulations_wrapper.sh
 
 
+**Note** When **Islands** is checked and the functional dlabel, pial, inflated, and
+midthickness surfaces are available, `bash start_TOTS_pipeline.sh` submits
+`make_run_generic_islands.sh` instead of `{short_sid}_OTaS_wrapper.m`
+if the functional dlabel and/or surfaces inputs are missing, it falls back to the OTaS wrapper. Slurm logs land in `sct_submission/` and `OTaS/`under the output directory.
+
+### Troubleshooting
+
+- **"Expected a subject/session folder containing anat/ and dlabel/"**:
+  select the `ses-*` folder itself, not the subject or project folder.
+- **Required files missing**: check the role words in the filenames
+  (`func`/`bold` for the functional dlabel, `midthickness` for surfaces).
+- **GUI fails to open headlessly**: run it on a machine with a display, or use
+  `ssh -X` forwarding.
+- **Wrapper warnings on Save**: confirm the SCT repo path contains
+  `wrapper_wip.sh`, `postprocessing/OTaS_template_v2.m`, and the referenced
+  `Scripts_processing/` scripts, and that the SimNIBS container path exists.
 
