@@ -11,7 +11,7 @@ Please see the documentation section regarding [settings script setup](./args_fl
 
 There will be three main steps to set up your TOTS setting script:
 
-### Step 1: Create a new bash script in your favorite text editor.
+**Step 1:** Create a new bash script in your favorite text editor.
 
 ### Step 2: Copy and paste the Template Settings Script content from below.
 
