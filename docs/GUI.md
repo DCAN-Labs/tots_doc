@@ -168,6 +168,7 @@ The Advanced Settings feature opens a new tab where you can change various pipel
 `<sub-id>_LRdlabel_table_func.csv` is used by the TOTS pipeline to make the `<sub-id>_inclusion_table.csv`. 
 
 **Wrapper Outputs**
+
 | File | Purpose |
 |------|---------|
 | `{SID}_simulations_wrapper.sh` | Slurm wrapper for the efield simulations |
@@ -196,7 +197,7 @@ bash start_TOTS_pipeline.sh
 This will submit output `{short_sid}_OTaS_wrapper.m` as a dependency of `{SID}_simulations_wrapper.sh`
 
 
-**Note** When **Islands** is checked and the functional dlabel, pial, inflated, and
+**Note:** When **Islands** is checked and the functional dlabel, pial, inflated, and
 midthickness surfaces are available, `bash start_TOTS_pipeline.sh` submits
 `make_run_generic_islands.sh` instead of `{short_sid}_OTaS_wrapper.m`
 if the functional dlabel and/or surfaces inputs are missing, it falls back to the OTaS wrapper. Slurm logs land in `sct_submission/` and `OTaS/`under the output directory.
@@ -204,12 +205,21 @@ if the functional dlabel and/or surfaces inputs are missing, it falls back to th
 ### Troubleshooting
 
 - **"Expected a subject/session folder containing anat/ and dlabel/"**:
+ 
   select the `ses-*` folder itself, not the subject or project folder.
-- **Required files missing**: check the role words in the filenames
+- **Required files missing**: 
+  
+  check the role words in the filenames
   (`func`/`bold` for the functional dlabel, `midthickness` for surfaces).
-- **GUI fails to open headlessly**: run it on a machine with a display, or use
+  
+- **GUI fails to open headlessly**:
+  
+  run it on a machine with a display, or use
   `ssh -X` forwarding.
-- **Wrapper warnings on Save**: confirm the SCT repo path contains
+  
+- **Wrapper warnings on Save**: 
+   
+   confirm the SCT repo path contains
   `wrapper_wip.sh`, `postprocessing/OTaS_template_v2.m`, and the referenced
   `Scripts_processing/` scripts, and that the SimNIBS container path exists.
 
