@@ -1,4 +1,4 @@
-# Additional Flags
+# Customization Options
 
 TOTS is capable of customizing various search parameters with user specified flags and arguments. The quickstart guide covered many of the required arguments based on the template settings script. This includes the flags and arguments for the session metadata, native surface files, and volumetric/label files.   
 

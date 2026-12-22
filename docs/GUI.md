@@ -1,6 +1,6 @@
 # Using TOTS GUI
 
-We have also developed a graphical user interface (GUI) that allows users to run TOTS without creating any bash scripts. 
+We have also developed a graphical user interface (GUI) that allows users to specify inclusion criteria and visualize brain targets before running TOTS.  
 
 The following tab will provide the necessary information to use the GUI to run TOTS. 
 
@@ -12,14 +12,14 @@ For more in-depth information on the TOTS GUI, please see the TOTS GUI ReadMe fi
 
 ### GUI Environment Set Up
 
-Step 1. Load up python environment
+**Step 1.** Load up python environment
 
 This can be done by typing the following into the command line: 
 
 ```bash
 Python3 -m pip install numpy nilabel matplotlib
 ```
-Step 2. Clone the TOTS repository and move to your cloned TOTS repo
+**Step 2.** Clone the TOTS repository and move to your cloned TOTS repo
 
 To clone the TOTS repository, run the following from your working directory: 
 
@@ -28,7 +28,7 @@ git clone https://github.com/DCAN-Labs/simnibs_cifti_tools.git
 ```
 
 
-Step 3. Open the TOTS GUI python script
+**Step 3.** Open the TOTS GUI python script
 
 Once in the cloned TOTS repo, this can be done by typing the following into the command line: 
 
@@ -39,7 +39,7 @@ The GUI should launch and look like this:
 
 **insert picture of GUI below**
 
-Step 4 (option 1). Use the load .config tab
+**Step 4 (option 1).** Use the load .config tab
 
 A sample config file can be found in 
 
@@ -47,7 +47,7 @@ A sample config file can be found in
 /projects/standard/miran045/shared/code/internal/pipelines/simnibs_cifti_tools/wip_k_branch/simnibs_cifti_tools/templates/sample_config_file.sh
 ```
 
-Step 4 (option 2) Use the Browse and Load Data tab
+**Step 4 (option 2)** Use the Browse and Load Data tab
 
 **Note: when using this option, the data must be organized in a particular manner. Consult the TOTS GUI ReadMe file (Line 41) for a breakdown on the expected data structure. **
 
@@ -57,9 +57,9 @@ sub-<SID> ses-<VISIT>
 
 ### Inclusion Rules
 
-After loading in a config file, you may specify which functional brain network, lobe, hemisphere, or grayordinate index and click the add to cart button. 
+After loading in a config file, you may select which functional brain network, lobe, hemisphere, or grayordinate index to include.
 
-Now, you should see your inclusion rules in the Cart Items section. The column count tells you the number of grayordinates encompassed by your inclusion rules. 
+After you have made your selections, click the add to cart button. Now, you should see your inclusion rules in the Cart Items section. The column count tells you the number of grayordinates included using your your criteria. 
 
 The right side brain visualization panel should now reflect your cart item selection. 
 
@@ -101,22 +101,22 @@ The Advanced Settings feature opens a new tab where you can change various pipel
 
 ### Exploring Outputs
 
-1.An inclusion table .csv file which has columns showing the grayordinate index, ROI, coordinate, hemisphere, lobe, and whether it was included (1) or not (0). 
+**1.** An inclusion table .csv file which has columns showing the grayordinate index, ROI, coordinate, hemisphere, lobe, and whether it was included (1) or not (0). 
 
 Intermediary Outputs: 
-2. <sub-id>_LRdlabel_table_func.csv 
-3. <sub-id>_inclusion_table.csv
-4. <sub-id>_index_hemi_lobe.csv
+**2.** <sub-id>_LRdlabel_table_func.csv 
+**3.** <sub-id>_inclusion_table.csv
+**4.** <sub-id>_index_hemi_lobe.csv
 
 <sub-id>_LRdlabel_table_func.csv is used by the TOTS pipeline to make the <sub-id>_inclusion_table.csv. 
 
-5. <sub-id>_simulations_wrapper
+**5.** <sub-id>_simulations_wrapper
 This is used to generate all the simulation runs and submit to the job submitter. 
 
-6. <sub-id>_OTaS_wrapper.m
+**6.** <sub-id>_OTaS_wrapper.m
 This is used to determine the optimal coordinate. 
 
-7. start_TOTS_pipeline.sh
+**7.** start_TOTS_pipeline.sh
 
 ### Running TOTS
 

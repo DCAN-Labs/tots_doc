@@ -2,10 +2,11 @@
 
 The goal of this section is to help users get started using this tool as quickly as possible by focusing on the bare essentials.
 
-While it is possible to run TOTS using the command line, it is strongly recommended to use a settings file script. Compared to using the command line, using a settings file script enables reproducibility and streamlines troubleshooting. 
+While it is possible to run TOTS using the command line, it is strongly recommended to use a settings script. Compared to using the command line, using a settings script enables reproducibility and streamlines troubleshooting. 
 
 Please see the documentation section regarding [settings script setup](./args_flags.md#settings-script-setup) where all key settings get set through flags and arguments.
 
+This guide will help familiarize users with a basic TOTS setting script containing the essential flags and arguments to run TOTS. 
 
 ## Setting Script Set Up
 
@@ -13,11 +14,14 @@ There will be three main steps to set up your TOTS setting script:
 
 **Step 1:** Create a new bash script in your favorite text editor.
 
-### Step 2: Copy and paste the Template Settings Script content from below.
+**Step 2:** Copy and paste the Template Settings Script content from below.
 
-### Step 3: Replace the arguments on the right side of each flag with the full paths for each file. 
+**Step 3:** Replace the arguments on the right side of each flag with the full paths for each file. 
 
-For the purpose of this documentation, a flag is anything that starts with a `--` and the argument is what the user provides after the flag. 
+
+## Flags and Arguments
+
+For the purpose of this documentation, a **flag** is anything that starts with a `--` and the **argument** is what the user provides after the flag. 
 
 For all flags it is assumed the argument is provided a space after the flag. 
 
